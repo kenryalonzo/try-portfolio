@@ -1,62 +1,69 @@
 @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Inter:wght@300;400;500;600&display=swap');
 @import "tailwindcss";
 
+/* ========================================
+   DESIGN SYSTEM CINÉMATOGRAPHIQUE
+   ======================================== */
+
 :root {
-  --background: #0a0a0f;
-  --foreground: #e8e8ed;
+  /* Colors - Base Dark */
+  --color-dark-base: #0a0a0f;
+  --color-dark-elevated: #121218;
+  --color-dark-surface: #1a1a22;
   
-  /* Neon Colors */
-  --neon-blue-light: #6bd4ff;
-  --neon-blue-base: #4fb7dd;
-  --neon-blue-dark: #2d8fb8;
-  --neon-blue-glow: rgba(107, 212, 255, 0.3);
+  /* Colors - Neon Blue */
+  --color-neon-blue-light: #6bd4ff;
+  --color-neon-blue-base: #4fb7dd;
+  --color-neon-blue-dark: #2d8fb8;
+  --color-neon-blue-glow: rgba(107, 212, 255, 0.3);
   
-  --neon-violet-light: #a78bfa;
-  --neon-violet-base: #8b5cf6;
-  --neon-violet-dark: #6d28d9;
-  --neon-violet-glow: rgba(139, 92, 246, 0.25);
+  /* Colors - Neon Violet */
+  --color-neon-violet-light: #a78bfa;
+  --color-neon-violet-base: #8b5cf6;
+  --color-neon-violet-dark: #6d28d9;
+  --color-neon-violet-glow: rgba(139, 92, 246, 0.25);
   
-  --neon-silver-light: #e8e8ed;
-  --neon-silver-base: #c4c4d4;
-  --neon-silver-dark: #9a9aa8;
-  --neon-silver-glow: rgba(196, 196, 212, 0.2);
+  /* Colors - Silver */
+  --color-neon-silver-light: #e8e8ed;
+  --color-neon-silver-base: #c4c4d4;
+  --color-neon-silver-dark: #9a9aa8;
   
-  --neon-gold-light: #fde68a;
-  --neon-gold-base: #fbbf24;
-  --neon-gold-dark: #d97706;
-  --neon-gold-glow: rgba(251, 191, 36, 0.15);
-  
-  /* Dark Theme */
-  --dark-base: #0a0a0f;
-  --dark-elevated: #121218;
-  --dark-surface: #1a1a22;
-  
-  /* Fonts */
+  /* Typography */
   --font-display: 'Playfair Display', serif;
   --font-body: 'Inter', sans-serif;
 }
 
 @theme {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-background: var(--color-dark-base);
+  --color-foreground: var(--color-neon-silver-light);
   
-  --color-neon-blue-light: var(--neon-blue-light);
-  --color-neon-blue-base: var(--neon-blue-base);
-  --color-neon-blue-dark: var(--neon-blue-dark);
-  --color-neon-violet-light: var(--neon-violet-light);
-  --color-neon-violet-base: var(--neon-violet-base);
-  --color-neon-violet-dark: var(--neon-violet-dark);
-  --color-neon-silver-light: var(--neon-silver-light);
-  --color-neon-silver-base: var(--neon-silver-base);
-  --color-neon-silver-dark: var(--neon-silver-dark);
-  --color-dark-base: var(--dark-base);
-  --color-dark-elevated: var(--dark-elevated);
-  --color-dark-surface: var(--dark-surface);
+  --color-dark-base: var(--color-dark-base);
+  --color-dark-elevated: var(--color-dark-elevated);
+  --color-dark-surface: var(--color-dark-surface);
+  
+  --color-neon-blue-light: var(--color-neon-blue-light);
+  --color-neon-blue-base: var(--color-neon-blue-base);
+  --color-neon-blue-dark: var(--color-neon-blue-dark);
+  
+  --color-neon-violet-light: var(--color-neon-violet-light);
+  --color-neon-violet-base: var(--color-neon-violet-base);
+  --color-neon-violet-dark: var(--color-neon-violet-dark);
+  
+  --color-neon-silver-light: var(--color-neon-silver-light);
+  --color-neon-silver-base: var(--color-neon-silver-base);
+  --color-neon-silver-dark: var(--color-neon-silver-dark);
+  
+  --font-display: var(--font-display);
+  --font-body: var(--font-body);
 }
 
-* {
+/* ========================================
+   RESET & BASE STYLES
+   ======================================== */
+
+*,
+*::before,
+*::after {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
@@ -64,101 +71,402 @@
 
 html {
   scroll-behavior: smooth;
+  height: 100%;
+  overflow-x: hidden;
 }
 
 body {
-  background: var(--dark-base);
-  color: var(--foreground);
+  min-height: 100vh;
+  width: 100dvw;
+  background: var(--color-dark-base);
+  color: var(--color-neon-silver-light);
   font-family: var(--font-body);
+  font-weight: 400;
+  line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
   overflow-x: hidden;
-  width: 100dvw;
+  position: relative;
 }
 
-/* Custom scrollbar */
+/* ========================================
+   CUSTOM SCROLLBAR - STYLE PREMIUM
+   ======================================== */
+
 ::-webkit-scrollbar {
-  width: 8px;
+  width: 10px;
+  height: 10px;
 }
 
 ::-webkit-scrollbar-track {
-  background: var(--dark-base);
+  background: var(--color-dark-base);
+  border-left: 1px solid rgba(107, 212, 255, 0.05);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: var(--neon-blue-glow);
-  border-radius: 4px;
+  background: linear-gradient(
+    180deg,
+    var(--color-neon-blue-base),
+    var(--color-neon-violet-base)
+  );
+  border-radius: 10px;
+  border: 2px solid var(--color-dark-base);
+  transition: all 0.3s ease;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--neon-blue-base);
+  background: linear-gradient(
+    180deg,
+    var(--color-neon-blue-light),
+    var(--color-neon-violet-light)
+  );
+  box-shadow: 0 0 20px rgba(107, 212, 255, 0.5);
 }
 
-/* Utility classes */
+/* Firefox scrollbar */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-neon-blue-base) var(--color-dark-base);
+}
+
+/* ========================================
+   TYPOGRAPHY SYSTEM
+   ======================================== */
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+  font-weight: 900;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+p {
+  font-family: var(--font-body);
+  font-weight: 400;
+}
+
+/* ========================================
+   UTILITY CLASSES - CRÉATIVES
+   ======================================== */
+
+/* Text Neon Effects */
 .text-neon-blue {
-  color: var(--neon-blue-base);
-  text-shadow: 0 0 20px var(--neon-blue-glow);
+  color: var(--color-neon-blue-base);
+  text-shadow: 
+    0 0 10px rgba(107, 212, 255, 0.5),
+    0 0 20px rgba(107, 212, 255, 0.3),
+    0 0 30px rgba(107, 212, 255, 0.1);
 }
 
 .text-neon-violet {
-  color: var(--neon-violet-base);
-  text-shadow: 0 0 20px var(--neon-violet-glow);
+  color: var(--color-neon-violet-base);
+  text-shadow: 
+    0 0 10px rgba(139, 92, 246, 0.5),
+    0 0 20px rgba(139, 92, 246, 0.3),
+    0 0 30px rgba(139, 92, 246, 0.1);
 }
 
+.text-neon-blue-light {
+  color: var(--color-neon-blue-light);
+}
+
+.text-neon-violet-light {
+  color: var(--color-neon-violet-light);
+}
+
+.text-neon-silver-base {
+  color: var(--color-neon-silver-base);
+}
+
+.text-neon-silver-light {
+  color: var(--color-neon-silver-light);
+}
+
+/* Background Colors */
+.bg-dark-base {
+  background-color: var(--color-dark-base);
+}
+
+.bg-dark-elevated {
+  background-color: var(--color-dark-elevated);
+}
+
+.bg-dark-surface {
+  background-color: var(--color-dark-surface);
+}
+
+/* Glow Effects */
 .glow-blue {
-  box-shadow: 0 0 30px var(--neon-blue-glow);
+  box-shadow: 
+    0 0 20px rgba(107, 212, 255, 0.4),
+    0 0 40px rgba(107, 212, 255, 0.2),
+    0 0 60px rgba(107, 212, 255, 0.1);
 }
 
 .glow-violet {
-  box-shadow: 0 0 30px var(--neon-violet-glow);
+  box-shadow: 
+    0 0 20px rgba(139, 92, 246, 0.4),
+    0 0 40px rgba(139, 92, 246, 0.2),
+    0 0 60px rgba(139, 92, 246, 0.1);
 }
 
-.border-neon {
-  border-color: var(--neon-blue-glow);
+/* Border Neon */
+.border-neon-blue-base {
+  border-color: var(--color-neon-blue-base);
 }
 
-.reveal-word {
-  opacity: 0;
-  transform: translate3d(0, 30px, 0);
-  will-change: opacity, transform;
+.border-neon-violet-base {
+  border-color: var(--color-neon-violet-base);
 }
 
-.transition-cinematic {
-  transition: all 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+/* Font Families */
+.font-display {
+  font-family: var(--font-display);
 }
 
-/* Navbar modern styles */
-.navbar-modern.scrolled {
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+.font-body {
+  font-family: var(--font-body);
 }
 
-.navbar-modern.scrolled .absolute.inset-0 {
-  border-color: rgba(107, 212, 255, 0.2);
-}
+/* ========================================
+   ANIMATIONS AVANCÉES
+   ======================================== */
 
-/* Curseur personnalisé - désactivé par défaut, peut être activé si souhaité */
-/* 
-@media (min-width: 1024px) {
-  body {
-    cursor: none;
-  }
-  
-  a, button {
-    cursor: none;
-  }
-}
-*/
-
-/* Smooth animations */
 @keyframes float {
   0%, 100% {
-    transform: translateY(0px);
+    transform: translateY(0px) translateX(0px);
+  }
+  33% {
+    transform: translateY(-20px) translateX(10px);
+  }
+  66% {
+    transform: translateY(10px) translateX(-10px);
+  }
+}
+
+@keyframes pulse-glow {
+  0%, 100% {
+    opacity: 0.6;
+    transform: scale(1);
   }
   50% {
-    transform: translateY(-20px);
+    opacity: 1;
+    transform: scale(1.05);
+  }
+}
+
+@keyframes gradient-shift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
 }
 
 .animate-float {
-  animation: float 6s ease-in-out infinite;
+  animation: float 8s ease-in-out infinite;
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 3s ease-in-out infinite;
+}
+
+.animate-gradient {
+  background-size: 200% 200%;
+  animation: gradient-shift 5s ease infinite;
+}
+
+.animate-slide-up {
+  animation: slide-up 0.8s ease-out forwards;
+}
+
+/* ========================================
+   EFFETS VISUELS CRÉATIFS
+   ======================================== */
+
+/* Glassmorphism */
+.glass {
+  background: rgba(18, 18, 24, 0.6);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(107, 212, 255, 0.1);
+}
+
+.glass-strong {
+  background: rgba(18, 18, 24, 0.8);
+  backdrop-filter: blur(30px);
+  -webkit-backdrop-filter: blur(30px);
+  border: 1px solid rgba(107, 212, 255, 0.2);
+}
+
+/* Gradient Text */
+.gradient-text {
+  background: linear-gradient(
+    135deg,
+    var(--color-neon-blue-light),
+    var(--color-neon-violet-light)
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Shimmer Effect */
+.shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.shimmer::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.1),
+    transparent
+  );
+  animation: shimmer 3s infinite;
+}
+
+@keyframes shimmer {
+  0% {
+    left: -100%;
+  }
+  100% {
+    left: 100%;
+  }
+}
+
+/* Reveal Animation */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.reveal.revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Hover Lift Effect */
+.hover-lift {
+  transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1),
+    box-shadow 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.hover-lift:hover {
+  transform: translateY(-8px);
+  box-shadow: 
+    0 20px 40px rgba(0, 0, 0, 0.3),
+    0 0 30px rgba(107, 212, 255, 0.2);
+}
+
+/* ========================================
+   LAYOUT UTILITIES
+   ======================================== */
+
+.container-custom {
+  width: 100%;
+  max-width: 1280px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+@media (min-width: 640px) {
+  .container-custom {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .container-custom {
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+}
+
+/* ========================================
+   NAVBAR SPECIFIC
+   ======================================== */
+
+nav {
+  isolation: isolate;
+  position: relative;
+}
+
+/* ========================================
+   SELECTION STYLE
+   ======================================== */
+
+::selection {
+  background: var(--color-neon-blue-base);
+  color: var(--color-dark-base);
+  text-shadow: none;
+}
+
+::-moz-selection {
+  background: var(--color-neon-blue-base);
+  color: var(--color-dark-base);
+}
+
+/* ========================================
+   FOCUS STYLES
+   ======================================== */
+
+*:focus-visible {
+  outline: 2px solid var(--color-neon-blue-base);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+/* ========================================
+   SMOOTH TRANSITIONS
+   ======================================== */
+
+a,
+button {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ========================================
+   PERFORMANCE OPTIMIZATIONS
+   ======================================== */
+
+.will-change-transform {
+  will-change: transform;
+}
+
+.will-change-opacity {
+  will-change: opacity;
+}
+
+.gpu-accelerated {
+  transform: translateZ(0);
+  -webkit-transform: translateZ(0);
 }
